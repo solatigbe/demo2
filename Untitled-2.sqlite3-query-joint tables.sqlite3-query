@@ -1,0 +1,31 @@
+-- database: ./demo.db
+
+
+CREATE TABLE studentBasic(
+    tsid INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT,
+    email TEXT);
+
+    CREATE TABLE studentDetails(
+    tsdid INTEGER PRIMARY KEY AUTOINCREMENT,
+    address TEXT,
+    grade TEXT,
+    tsid INTEGER,
+    FOREIGN KEY (tsid) REFERENCES studentBasic(tsid));
+
+    INSERT INTO studentBasic (name, email)
+VALUES
+('Oliver Smith', 'oliver.smith@example.co.uk'),
+('Amelia Johnson', 'amelia.johnson@example.co.uk'),
+('George Williams', 'george.williams@example.co.uk');
+
+INSERT INTO studentDetails (address, grade, tsid)
+VALUES
+('London, UK', 'A', 1),
+('Manchester, UK', 'B+', 2),
+('Birmingham, UK', 'A-', 3);
+
+select * from studentbasic as sb inner join
+studentdetails as sd on sb.tsid=sd.tsid;
+
+select sb.name,sd.address from studentbasic as sb inner join studentdetails as sd on sb.tsid = sd.tsid
